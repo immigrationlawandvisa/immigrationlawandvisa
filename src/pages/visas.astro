@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { fill } from '../lib/fill';
+import body from '../html/visas.html?raw';
+---
+<Base path="/visas" title={"Visas B1, E1, E2, E3, H1B, L1A-B, O1A, O1B, EB2, EB2, NAFTA"} description={"Immigration Law Office of CDG has departments for each temporary work visa category (O1, H1B, L1, TN, E3 & E2), green card, reentry permits and naturalization."}>
+	<Fragment set:html={fill(body)} />
+</Base>

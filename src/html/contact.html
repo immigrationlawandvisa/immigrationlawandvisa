@@ -1,0 +1,219 @@
+<!-- Hero image-->
+<section>
+    <div class="bg bg-contact text-center d-flex align-items-center has-arrow lazy" data-src="/img/bg-contact.jpg">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12 m-0 mx-auto">
+                    <h1 class="text-center mx-auto" data-anijs="if: scroll, on: window, do: fadeInUp animated delay-xs, before: scrollReveal">Contact Us</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Form -->
+<section class="padded">
+    <div class="container-fluid form-wrapper bg-gray">
+        <div class="row">
+            <div id="form-wrapper" class="col-md-10 col-ld-8 mx-auto">
+                <h2 class="heading text-center mb-5" data-anijs="if: scroll, on: window, do: fadeIn animated delay-xs, before: scrollReveal">Client Intake Form</h2>
+                <div class="form-ok animated fadeIn delay-sm text-center mx-auto mb-5"><h4>Thank you for contacting us.</h4></div>
+                <div class="form-error animated fadeIn text-center mx-auto mb-5">There was a problem submitting your form. Please try again.</div>
+                <div class="form-error-msg animated fadeIn warning text-center mx-auto mb-5">Please fill in the required fields</div>
+                <form id="form" name="contact" method="POST" action="/contact" data-netlify="true" netlify-honeypot="iphone">
+                    <input type="hidden" name="form-name" value="contact">
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="full_name" placeholder="Name*" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="legal_name" placeholder="Legal Name" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="address" placeholder="Address" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="email" placeholder="E-Mail Address*" class="form-control" type="email">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="phone_number" placeholder="Phone Number*" class="form-control" type="number">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="current_employer" placeholder="Current Employer" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="occupation" placeholder="Occupation" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="employer_address" placeholder="Employer's Address" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input id="citizenship" name="citizenship" autocomplete="off" placeholder="Country of Citizenship*" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input id="country_of_birth" name="country_of_birth" autocomplete="off" placeholder="Country of Birth*" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="row m-0 bg-white mltpl-input">
+                                        <div class="col-md-6 pl-0 m-0 inputGroupContainer">
+                                            <div class="input-group">
+                                                <div class="form-control radio-1"><span
+                                                        class="form-label">Married*</span>
+                                                    <label class="custom-control custom-radio mb-0">
+                                                        <input id="married-yes" name="married" type="radio" class="custom-control-input" value="Yes">
+                                                        <span class="custom-control-indicator"></span>
+                                                        <span class="custom-control-description">Yes</span>
+                                                    </label>
+                                                    <label class="custom-control custom-radio mb-0">
+                                                        <input id="married-no" name="married" type="radio" class="custom-control-input" value="No">
+                                                        <span class="custom-control-indicator"></span>
+                                                        <span class="custom-control-description">No</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pr-0 m-0 inputGroupContainer">
+                                            <div class="input-group">
+                                                <input name="spouse_immigration_status" placeholder="Spouse's Immigration Status" class="form-control" type="text">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="row m-0 bg-white mltpl-input">
+                                        <div class="col-md-6 pl-0 m-0 inputGroupContainer">
+                                            <div class="input-group">
+                                                <div class="form-control radio-2"><span
+                                                        class="form-label">Children*</span>
+                                                    <label class="custom-control custom-radio mb-0">
+                                                        <input id="children-yes" name="children" type="radio" class="custom-control-input" value="yes">
+                                                        <span class="custom-control-indicator"></span>
+                                                        <span class="custom-control-description">Yes</span>
+                                                    </label>
+                                                    <label class="custom-control custom-radio mb-0">
+                                                        <input id="children-no" name="children" type="radio" class="custom-control-input" value="No">
+                                                        <span class="custom-control-indicator"></span>
+                                                        <span class="custom-control-description">No</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 pr-0 m-0 inputGroupContainer">
+                                            <div class="input-group">
+                                                <input name="children_immigration_status" placeholder="Children's Immigration Status" class="form-control" type="text">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input name="foreign_address" placeholder="Foreign Address" class="form-control" type="text">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 inputGroupContainer">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <textarea name="note" placeholder="Note" class="form-control"></textarea>
+                                        <input name="iphone" id="iphone">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-4 mx-auto text-center">
+                                <button id="submit" type="submit" class="btn btn-dark font-semibold text-uppercase mt-4">Submit</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contact Us block-->
+<section class="padded pt-0">
+    <div class="container-fluid bg-dark">
+        <div class="row">
+            <div class="col-sm-4 text-center jumbotron">
+                <div class="icon-wrapper mb-0">
+                    <i class="icon icon-phone"></i>
+                    <p class="font-semibold" data-anijs="if: scroll, on: window, do: fadeInUp animated delay-xs, before: scrollReveal">{{PHONE}}</p>
+                </div>
+
+            </div>
+            <div class="col-sm-4 text-center jumbotron align-self-center">
+                <h3 class="heading mb-0" data-anijs="if: scroll, on: window, do: fadeInUp animated delay-xs, before: scrollReveal">Contact us</h3>
+            </div>
+            <div class="col-sm-4 text-center jumbotron">
+                <div class="icon-wrapper mb-0">
+                    <a class="font-semibold" href="/contact"><i class="icon icon-mail"></i>
+                        <span class="font-semibold" data-anijs="if: scroll, on: window, do: fadeInUp animated delay-xs, before: scrollReveal">Message us</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

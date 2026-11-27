@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { fill } from '../lib/fill';
+import body from '../html/index.html?raw';
+---
+<Base path="/" title={"US immigration lawyer, work visa, H1B, E2, O1, EB1A, PERM, green card"} description={"The immigration Law Office of CDG is an industry leader and has successfully provided visas and green cards for the tech, entertainment, fashion, food, music industries."}>
+	<Fragment set:html={fill(body)} />
+</Base>

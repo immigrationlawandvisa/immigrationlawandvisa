@@ -1,0 +1,66 @@
+# Website editor (Decap CMS). Changes are saved to GitHub and Netlify republishes the site in about a minute.
+backend:
+  name: github
+  repo: OWNER/immigrationlawandvisa # set once the firm's GitHub repo exists
+  branch: main
+  base_url: https://api.netlify.com
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Remove {{collection}} “{{slug}}”"
+
+# Lets you edit on your own computer: run `npx decap-server` and `npm run dev`, then open localhost:4321/admin
+local_backend: true
+
+site_url: https://www.immigrationlawandvisa.com
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: team
+    label: Team (Bios page)
+    label_singular: Team member
+    folder: src/content/team
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.firstName}}-{{fields.lastName}}"
+    summary: "{{firstName}} {{lastName}} — {{title}}"
+    sortable_fields: [order, lastName]
+    fields:
+      - { name: firstName, label: First name, widget: string }
+      - { name: lastName, label: Last name, widget: string }
+      - { name: title, label: Job title, widget: string, required: false, hint: "e.g. Senior Attorney" }
+      - { name: photo, label: Photo, widget: image, hint: "Portrait headshot, about 800×1000 px" }
+      - { name: photoAlt, label: Photo description, widget: string, required: false, hint: "For screen readers, e.g. “Jane Doe, Attorney”" }
+      - { name: order, label: Position on page, widget: number, value_type: int, hint: "1 = first" }
+      - { name: body, label: Bio, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+      - name: leftColumn
+        label: Dark box — left column
+        widget: list
+        summary: "{{heading}}"
+        fields:
+          - { name: heading, label: Heading, widget: string, hint: "e.g. Education" }
+          - { name: text, label: Lines, widget: text, hint: "One item per line" }
+      - name: rightColumn
+        label: Dark box — right column
+        widget: list
+        summary: "{{heading}}"
+        fields:
+          - { name: heading, label: Heading, widget: string, hint: "e.g. Languages" }
+          - { name: text, label: Lines, widget: text, hint: "One item per line" }
+
+  - name: settings
+    label: Contact details
+    files:
+      - name: site
+        label: Phone and address
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: phone, label: Phone number, widget: string }
+          - { name: streetAddress, label: Street address, widget: string }
+          - { name: city, label: City, widget: string }
+          - { name: region, label: State, widget: string }
+          - { name: postalCode, label: ZIP code, widget: string }

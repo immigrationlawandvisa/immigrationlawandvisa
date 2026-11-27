@@ -1,0 +1,125 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // '/', '/bios', ...
+}
+const { title, description, path } = Astro.props;
+const url = new URL(path, Astro.site).href.replace(/\/$/, '');
+const image = new URL('/img/logo-footer.png', Astro.site).href;
+const links = [
+  { href: '/bios', label: 'Bios', footer: 'Bios' },
+  { href: '/services', label: 'Services', footer: 'Services' },
+  { href: '/visas', label: 'Visas', footer: 'Visas' },
+  { href: '/contact', label: 'Contact', footer: 'Contact Us' },
+];
+const active = (href: string) => (href === path ? ' active' : '');
+---
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+	<head>
+		<meta charset="utf-8">
+		<title>{title}</title>
+		<meta name="description" content={description}>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="author" content="Immigration Law and Visa, LLP">
+		<meta name="google-site-verification" content="cJrCljc4SzN8Fcx3_gFaPUzOy17Txwl8hb0Cfly1WXU" />
+		<link rel="canonical" href={url}>
+
+		<!-- Twitter Card data -->
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:title" content={title}>
+		<meta name="twitter:description" content={description}>
+		<meta name="twitter:image" content={image}>
+
+		<!-- Open Graph data -->
+		<meta property="og:title" content={title} />
+		<meta property="og:url" content={url} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content={image} />
+		<meta property="og:site_name" content="Immigration Law and Visa" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="apple-touch-icon" sizes="180x180" href="/img/favicons/apple-touch-icon.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="/img/favicons/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="/img/favicons/favicon-16x16.png">
+		<link rel="manifest" href="/img/favicons/manifest.json">
+		<link rel="mask-icon" href="/img/favicons/safari-pinned-tab.svg" color="#5bbad5">
+		<link rel="shortcut icon" href="/img/favicons/favicon.ico">
+		<meta name="msapplication-config" content="/img/favicons/browserconfig.xml">
+		<meta name="theme-color" content="#ffffff">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+		<link rel="stylesheet" type="text/css" href="/css/font-awesome.css">
+		<link rel="stylesheet" type="text/css" href="/css/style.css">
+		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body>
+	<div class="logo"><a href="/">Home</a></div>
+	<div class="container-fluid">
+	    <div class="col px-0 px-lg-3 col-lg-10 mx-auto nav-wrapper">
+	        <nav class="navbar navbar-expand-lg navbar-light bg-faded mx-auto font-semibold p-0">
+	            <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+	                    data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+	                    aria-label="Toggle navigation">
+	                <span class="navbar-toggler-icon"></span>
+	            </button>
+	            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+	                <ul class="navbar-nav pull-left text-center">
+	                    {links.slice(0, 2).map((l) => <li><a class={`nav-item nav-link${active(l.href)}`} href={l.href}>{l.label}</a></li>)}
+	                </ul>
+	                <ul class="navbar-nav navbar-right pull-right ml-auto text-center">
+	                    {links.slice(2).map((l) => <li><a class={`nav-item nav-link${active(l.href)}`} href={l.href}>{l.label}</a></li>)}
+	                </ul>
+	            </div>
+	        </nav>
+	    </div>
+	</div>
+	<slot />
+	<footer>
+		<div class="container-fluid footer-wrapper bg-gray">
+			<div class="row">
+				<div class="col-md-5 text-center d-flex align-items-center footer-col">
+					<ul class="list-unstyled list-inline inline-menu mx-auto">
+						{links.map((l) => <li class="list-inline-item"><a href={l.href} class={`list-inline-link${active(l.href)}`}>{l.footer}</a></li>)}
+					</ul>
+				</div>
+				<div class="col-md-2 d-flex align-items-center footer-col">
+					<div class="logo-footer mx-auto"></div>
+				</div>
+				<div class="col-md-5 d-flex align-items-center footer-col footer-col-right" itemscope itemtype="http://schema.org/Corporation">
+					<div class="sr-only" itemprop="name">Immigration Law Office of Claire Degerin</div>
+					<img src="/img/logo-address.png" width="314" height="136" itemprop="image" alt="Immigration Law and Visa logo" class="d-none">
+					<ul class="list-unstyled list-inline inline-menu mx-auto" itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
+						<li class="list-inline-item"><span class="list-inline-link" itemprop="telephone">{site.phone}</span></li>
+						<li class="list-inline-item">
+							<span class="list-inline-link">
+								<span itemprop="streetAddress">{site.streetAddress}</span>
+								<span itemprop="addressLocality">{site.city}</span>
+								<span itemprop="addressRegion">{site.region}</span> <span itemprop="postalCode">{site.postalCode}</span>
+								<span class="sr-only" itemprop="addressCountry">US</span>
+							</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- BUTTON BACK TO TOP-->
+		<div id="back-top"><a href="#top" class="link"><i class="fa fa-angle-double-up"></i></a></div>
+	</footer>
+	<script is:inline src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" crossorigin="anonymous"></script>
+	<script is:inline src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+	<script is:inline src="/js/modernizr.min.js"></script>
+	<script is:inline src="/js/auto-complete.min.js"></script>
+	<script is:inline src="/js/anijs-min.js"></script>
+	<script is:inline src="/js/anijs-helper-scrollreveal-min.js"></script>
+	<script is:inline src="/js/jquery.matchHeight-min.js"></script>
+	<script is:inline src="/js/masonry.pkgd.min.js"></script>
+	<script is:inline src="/js/jquery.lazy.js"></script>
+	<script is:inline src="/js/site.js"></script>
+	</body>
+</html>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { fill } from '../lib/fill';
+import body from '../html/services.html?raw';
+---
+<Base path="/services" title={"O1 visa for extraordinary ability in sciences, arts, education, business & film industry."} description={"O1, H-1B, L1, TN, E1, E2 & E3 - Immigrant: green card first category (EB1A, EB1B, EB1C), PERM, National Interest Waiver, and family-based green card. Naturalizations"}>
+	<Fragment set:html={fill(body)} />
+</Base>

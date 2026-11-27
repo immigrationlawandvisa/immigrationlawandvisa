@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { fill } from '../lib/fill';
+import body from '../html/contact.html?raw';
+---
+<Base path="/contact" title={"Please fill our US immigration form"} description={"Please fill our contact form, a specialist of our US immigration team will be in touch with you shortly."}>
+	<Fragment set:html={fill(body)} />
+</Base>
