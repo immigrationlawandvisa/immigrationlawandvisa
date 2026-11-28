@@ -1,7 +1,7 @@
 # Website editor (Decap CMS). Changes are saved to GitHub and Netlify republishes the site in about a minute.
 backend:
   name: github
-  repo: immigrationlawandvisa/immigrationlawandvisa # set once the firm's GitHub repo exists
+  repo: immigrationlawandvisa/immigrationlawandvisa
   branch: main
   base_url: https://api.netlify.com
   commit_messages:
