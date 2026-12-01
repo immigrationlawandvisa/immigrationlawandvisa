@@ -1,3 +1,9 @@
+# Alias domain: send lawcdg.com to the main site
+https://lawcdg.com/*      https://www.immigrationlawandvisa.com/:splat  301!
+http://lawcdg.com/*       https://www.immigrationlawandvisa.com/:splat  301!
+https://www.lawcdg.com/*  https://www.immigrationlawandvisa.com/:splat  301!
+http://www.lawcdg.com/*   https://www.immigrationlawandvisa.com/:splat  301!
+
 # The old site's (unused) French switch
 /fr      /  301
 /fr/*    /  301
